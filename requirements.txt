@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Werkzeug
+pandas
+numpy
+Authli
+requests
+email-validator
+reportlab
+python-dotenv
+stripe
+dotenv
