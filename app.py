@@ -16,6 +16,7 @@ from flask import (
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+from werkzeug.middleware.proxy_fix import ProxyFix
 import numpy as np
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -40,6 +41,8 @@ load_dotenv()
 # APP & CONFIGURATION SETUP
 # ==============================================================================
 app = Flask(__name__)
+# Tell Flask it is behind a proxy so url_for(_external=True) generates https:// URLs
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # Load configuration from environment variables with safe defaults
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
