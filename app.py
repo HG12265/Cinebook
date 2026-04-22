@@ -43,7 +43,7 @@ app = Flask(__name__)
 
 # Load configuration from environment variables with safe defaults
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "postgresql://neondb_owner:npg_bd9zhpJ1sLfY@ep-long-rice-an4h5aep.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///cinema.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["UPLOAD_FOLDER"] = os.getenv("UPLOAD_FOLDER", "static/uploads")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
